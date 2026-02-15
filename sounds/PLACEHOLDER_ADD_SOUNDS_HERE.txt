@@ -1,0 +1,16 @@
+Place the following .ogg sound files in this folder:
+
+circle-hum.ogg       — Ambient circle hum (loops, ethereal drone, 15-30s)
+circle-activate.ogg  — Circle successfully activates (magical chime/whoosh, 3-5s)
+circle-crack.ogg     — Instability/failure (cracking/shattering sound, 2-3s)
+circle-corrupt.ogg   — Corrupted circle warning (dark rumble/whisper, 3-5s)
+whisper.ogg          — Umbra's whisper for cursed PC (eerie whisper, 3-5s)
+becoming.ogg         — The Becoming transformation (dark crescendo, 10-15s)
+
+Search terms for Freesound/Pixabay:
+- "ethereal magic hum loop" or "fairy ring ambient"
+- "magic activation chime" or "spell cast success"
+- "glass crack magical" or "barrier breaking"
+- "dark magic corruption" or "evil whisper ambience"
+- "eerie female whisper" or "witch whisper"
+- "dark transformation" or "dark fairy tale crescendo"

@@ -1,0 +1,50 @@
+<div class="fcr-hud">
+  {{#if active}}
+    <div class="fcr-hud-header">
+      <div class="fcr-hud-title">🍄 Fey Circle</div>
+      <div class="fcr-hud-condition fcr-condition-{{condition}}">{{conditionLabel}}</div>
+    </div>
+
+    {{#if isRitual}}
+    <div class="fcr-hud-ritual">
+      <div class="fcr-hud-round">Round {{currentRound}} / {{totalRounds}}</div>
+      <div class="fcr-hud-skill">{{skillName}} — DC {{currentDC}}</div>
+      <div class="fcr-hud-flavor"><em>"{{skillFlavor}}"</em></div>
+
+      <!-- Instability pips -->
+      <div class="fcr-hud-instability">
+        {{#each instabilityPips}}
+        <div class="fcr-pip {{#if this.filled}}fcr-pip-filled{{/if}} {{#if this.danger}}fcr-pip-danger{{/if}}"></div>
+        {{/each}}
+      </div>
+
+      {{#if canRoll}}
+      <div class="fcr-hud-roll-prompt">
+        <div class="fcr-hud-prompt-text">Make your {{skillName}} check!</div>
+        <button type="button" class="fcr-btn fcr-btn-roll" data-action="rollSkill">🎲 Roll {{skillName}}</button>
+      </div>
+      {{/if}}
+
+      {{#if hasRolled}}
+      <div class="fcr-hud-rolled">
+        <span class="fcr-hud-roll-result {{#if rollSuccess}}fcr-roll-success{{else}}fcr-roll-fail{{/if}}">
+          {{#if rollSuccess}}✦ Success{{else}}✗ Failed{{/if}} — {{rollTotal}}
+        </span>
+      </div>
+      {{/if}}
+    </div>
+    {{/if}}
+
+    {{#if isComplete}}
+    <div class="fcr-hud-complete">
+      {{#if isCollapse}}
+      <div class="fcr-hud-complete-icon" style="color:#c44;">💥</div>
+      <div class="fcr-hud-complete-text" style="color:#c44;">The circle shatters!</div>
+      {{else}}
+      <div class="fcr-hud-complete-icon">✦</div>
+      <div class="fcr-hud-complete-text">The circle opens...</div>
+      {{/if}}
+    </div>
+    {{/if}}
+  {{/if}}
+</div>

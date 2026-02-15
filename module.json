@@ -1,0 +1,24 @@
+{
+  "id": "fey-circle-ritual",
+  "title": "Fey Circle Ritual System",
+  "description": "A ritual skill challenge system for activating fey circles in Prismeer. Includes circle conditions, instability tracking, complication tables, and the Becoming transformation system for cursed PCs.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "authors": [
+    { "name": "Custom", "url": "" }
+  ],
+  "esmodules": ["scripts/fey-circle.mjs"],
+  "styles": ["styles/fey-circle.css"],
+  "relationships": {
+    "systems": [
+      { "id": "dnd5e", "type": "system", "compatibility": { "minimum": "4.0.0" } }
+    ]
+  },
+  "socket": true,
+  "url": "",
+  "manifest": "",
+  "download": ""
+}

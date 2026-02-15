@@ -1,0 +1,12 @@
+{
+  "fey-circle-ritual": {
+    "title": "Fey Circle Ritual System",
+    "settings": {
+      "cursedPCName": { "name": "Cursed PC Name", "hint": "The actor name of the PC bound to Umbra's curse." },
+      "ritualBaseDC": { "name": "Ritual Base DC", "hint": "Base difficulty for ritual skill checks." },
+      "maxInstability": { "name": "Max Instability", "hint": "Instability threshold that causes circle collapse." },
+      "umbraResistDC": { "name": "Umbra Resist DC", "hint": "WIS save DC to resist Umbra at normal circles." },
+      "corruptResistDC": { "name": "Corrupted Resist DC", "hint": "WIS save DC to resist Umbra at corrupted circles." }
+    }
+  }
+}

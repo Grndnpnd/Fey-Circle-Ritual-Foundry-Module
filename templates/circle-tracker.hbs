@@ -1,0 +1,115 @@
+<div class="fcr-tracker">
+  {{#if active}}
+    <!-- Header -->
+    <div class="fcr-header">
+      <div class="fcr-title">🍄 Fey Circle Ritual</div>
+      <div class="fcr-subtitle">{{phaseName}}</div>
+    </div>
+
+    {{#if isSetup}}
+    <!-- Circle Manager / Setup -->
+    <div class="fcr-setup">
+      <div class="fcr-circle-info">
+        <div class="fcr-condition fcr-condition-{{condition}}">
+          <span class="fcr-condition-icon">{{conditionIcon}}</span>
+          <span class="fcr-condition-label">{{conditionLabel}}</span>
+        </div>
+        <div class="fcr-rounds-info">Rounds: {{totalRounds}} | DC: {{currentDC}}</div>
+        {{#if startInstability}}
+        <div class="fcr-start-instability">Starting instability: {{startInstability}}</div>
+        {{/if}}
+      </div>
+      {{#if isGM}}
+      <div class="fcr-participants">
+        <div class="fcr-section-label">Participants</div>
+        {{#each participants}}
+        <div class="fcr-participant">
+          <img src="{{this.img}}" class="fcr-participant-img" />
+          <span class="fcr-participant-name">{{this.name}}</span>
+        </div>
+        {{/each}}
+      </div>
+      <button type="button" class="fcr-btn fcr-btn-begin" data-action="beginRitual">✦ Begin Ritual</button>
+      <button type="button" class="fcr-btn fcr-btn-cancel" data-action="cancelRitual">Cancel</button>
+      {{/if}}
+    </div>
+    {{/if}}
+
+    {{#if isRitual}}
+    <!-- Active Ritual -->
+    <div class="fcr-ritual">
+      <div class="fcr-round-info">
+        <div class="fcr-round-num">Round {{currentRound}} of {{totalRounds}}</div>
+        <div class="fcr-skill-name">{{skillName}} Check</div>
+        <div class="fcr-skill-flavor"><em>"{{skillFlavor}}"</em></div>
+        <div class="fcr-dc-display">DC {{currentDC}}</div>
+      </div>
+
+      <!-- Instability meter -->
+      <div class="fcr-instability">
+        <div class="fcr-instability-label">Instability</div>
+        <div class="fcr-instability-bar">
+          {{#each instabilityPips}}
+          <div class="fcr-pip {{#if this.filled}}fcr-pip-filled{{/if}} {{#if this.danger}}fcr-pip-danger{{/if}}"></div>
+          {{/each}}
+        </div>
+        <div class="fcr-instability-count">{{instability}} / {{maxInstability}}</div>
+      </div>
+
+      <!-- Roll results this round -->
+      <div class="fcr-rolls">
+        {{#each roundRolls}}
+        <div class="fcr-roll-entry {{#if this.success}}fcr-roll-success{{else}}fcr-roll-fail{{/if}}">
+          <span class="fcr-roll-icon">{{#if this.success}}✦{{else}}✗{{/if}}</span>
+          <span class="fcr-roll-name">{{this.name}}</span>
+          <span class="fcr-roll-total">{{this.total}}</span>
+        </div>
+        {{/each}}
+        {{#unless roundComplete}}
+        <div class="fcr-waiting">Waiting for rolls...</div>
+        {{/unless}}
+      </div>
+
+      {{#if isGM}}
+      <div class="fcr-gm-controls">
+        {{#unless roundComplete}}
+        <div class="fcr-section-label" style="margin-top:8px;">GM: Roll for Players</div>
+        {{#each unrolledParticipants}}
+        <button type="button" class="fcr-btn fcr-btn-gmroll" data-action="gmRoll" data-actor-id="{{this.id}}" data-actor-name="{{this.name}}">🎲 Roll for {{this.name}}</button>
+        {{/each}}
+        {{/unless}}
+        {{#if roundComplete}}
+        <button type="button" class="fcr-btn fcr-btn-advance" data-action="resolveRound">Resolve Round</button>
+        {{/if}}
+        {{#if ritualComplete}}
+        <button type="button" class="fcr-btn fcr-btn-complete" data-action="completeRitual">✦ Activate Circle</button>
+        {{/if}}
+        <button type="button" class="fcr-btn fcr-btn-cancel" data-action="cancelRitual">Abort Ritual</button>
+      </div>
+      {{/if}}
+    </div>
+    {{/if}}
+
+    {{#if isComplete}}
+    <!-- Ritual Complete -->
+    <div class="fcr-complete">
+      <div class="fcr-complete-icon">✦</div>
+      <div class="fcr-complete-text">Circle Activated</div>
+      {{#if hasComplication}}
+      <div class="fcr-complication">
+        <div class="fcr-complication-label">⚠ Complication</div>
+        <div class="fcr-complication-text">{{complicationText}}</div>
+      </div>
+      {{/if}}
+      {{#if isGM}}
+      <button type="button" class="fcr-btn fcr-btn-end" data-action="endRitual">Close</button>
+      {{/if}}
+    </div>
+    {{/if}}
+
+  {{else}}
+    <div class="fcr-inactive">
+      <div class="fcr-inactive-text">No active ritual</div>
+    </div>
+  {{/if}}
+</div>
